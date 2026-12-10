@@ -24,6 +24,30 @@
           "value": "这条递推与前五项系数共同确定整条数列。对每个整数 $n\\ge 5$，首项系数 $n(17n-142)$ 均非零。"
         }
       },
+      "review": {
+        "boundary_cases": "At n equal to five the fifth lag reaches coefficient zero. Every shifted index uses ordinary subtraction on the stated range because n is at least five.",
+        "correspondence": {
+          "conclusion": "The sum of six consecutive coefficients multiplied by the printed scalar polynomials equals zero at every admissible index.",
+          "correspondence": "The quadratic, both root conditions, the series inverse and the coefficient operator match the manuscript. Each of the six source polynomials has the same rational scalar and natural coefficient lag in Lean.",
+          "definitions": "M is the Motzkin ordinary generating function over the rationals. The defining quadratic selects M and constant coefficient one selects y from the square equation. The sequence terms are coefficients of the inverse of y times two minus M.",
+          "hypotheses": "The two power series satisfy the Motzkin quadratic and both conditions for the normalized root. Each index is a natural number at least five.",
+          "reviewer": "site-review-TM32QxW03XgBqmVh8wts8ZKTKlGB0uydGwKwtY9BN1Y",
+          "scope": "One positive universal conjecture for A116387 appears in the OEIS FORMULA section. Its mathematical scope is the entire well-formed offset-zero range.",
+          "source_statement": "OEIS A116387 FORMULA, second entry, prints Mathar’s six-term polynomial equality. The entry heading specifies the generating function and OFFSET starts at zero."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses the standard PowerSeries operations and rational arithmetic. The separately pinned TrureTuring declaration is cited as evidence for the canonical pair and the complete recurrence.",
+        "domains": "M and y are rational formal power series. The sequence and scalar arithmetic take values in the rationals, and degree and lag indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "c0646ef039672d331ea7d33c242ebdfe62f85c3777faf4516e7d36e88e10a5ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c0a11708ac37f25130512b555d0f6fba1ef8b791337b93d5b6e546e3e4815d3"
+        },
+        "nonvacuity": "The fixed native specification constructs the Motzkin series and normalized root, proves uniqueness, and supplies their product inverse. The index range includes five and every larger natural number.",
+        "preparer": "site-publication-46c63f8df2e626063af21064243b0dc287b0f1a5",
+        "reviewer": "site-review-TM32QxW03XgBqmVh8wts8ZKTKlGB0uydGwKwtY9BN1Y",
+        "source_sha256": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523",
+        "target_digest": "2d226111df8c62f629593469cc47672df230f341317f3aeba69a224d3f829b69"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "46c63f8df2e626063af21064243b0dc287b0f1a5",
         "sha256": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d226111df8c62f629593469cc47672df230f341317f3aeba69a224d3f829b69"
     }
   }
