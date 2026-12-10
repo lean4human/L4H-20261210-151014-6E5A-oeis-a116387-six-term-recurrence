@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in $\\mathbb{Q}[[x]]$. The Motzkin equation specifies $M$, and the normalization specifies the root $y$.",
+      "id": "series-domain",
+      "lean_fragment": "  ∀ M y : PowerSeries ℚ,\n    M = 1 + X * M + X ^ 2 * M ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM=1+xM+x^2M^2,\\qquad y(0)=1,\\qquad y^2=1-2x-3x^2,\\qquad\nF=\\frac{1}{y(2-M)},\\qquad a_n=[x^n]F.\n$$",
+      "id": "motzkin-equation",
+      "lean_fragment": "  ∀ M y : PowerSeries ℚ,\n    M = 1 + X * M + X ^ 2 * M ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $y$ be the square root of $1-2x-3x^2$ with $y(0)=1$.",
+      "id": "normalized-root",
+      "lean_fragment": "    constantCoeff y = 1 →\n    y ^ 2 = 1 - 2 * X - 3 * X ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a_n=[x^n]\\,\\frac{1}{y(2-M)}$ for the terms of OEIS A116387.",
+      "id": "coefficient-definition",
+      "lean_fragment": "    let a (k : ℕ) : ℚ := coeff k ((y * (2 - M))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator $y(2-M)$ has constant coefficient $1$.",
+      "id": "denominator-unit",
+      "lean_fragment": "    M = 1 + X * M + X ^ 2 * M ^ 2 →\n    constantCoeff y = 1 →\n    y ^ 2 = 1 - 2 * X - 3 * X ^ 2 →\n    let a (k : ℕ) : ℚ := coeff k ((y * (2 - M))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $a_0$, so $n\\ge 5$ is the range in which all six displayed indices are defined.",
+      "id": "index-domain",
+      "lean_fragment": "    ∀ n : ℕ, 5 ≤ n →\n      (n : ℚ) * (17 * (n : ℚ) - 142) * a n +",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n&n(17n-142)a_n+(17n^2+95n+138)a_{n-1}\\\\\n&+(-391n^2+2488n-2908)a_{n-2}\n+(-17n^2-603n+1892)a_{n-3}\\\\\n&+2(697n-2021)(n-4)a_{n-4}\n+60(17n-47)(n-4)a_{n-5}=0.\n\\end{aligned}\n$$",
+      "id": "six-term-equality",
+      "lean_fragment": "      (n : ℚ) * (17 * (n : ℚ) - 142) * a n +\n        (17 * (n : ℚ) ^ 2 + 95 * (n : ℚ) + 138) * a (n - 1) +\n        (-391 * (n : ℚ) ^ 2 + 2488 * (n : ℚ) - 2908) * a (n - 2) +\n        (-17 * (n : ℚ) ^ 2 - 603 * (n : ℚ) + 1892) * a (n - 3) +\n        2 * (697 * (n : ℚ) - 2021) * ((n : ℚ) - 4) * a (n - 4) +\n        60 * (17 * (n : ℚ) - 47) * ((n : ℚ) - 4) * a (n - 5) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46c63f8df2e626063af21064243b0dc287b0f1a5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the six printed terms as one equality over rational formal power series for all natural n at least five, including the first index at which all six terms are defined.",
+      "credit": "Paul Barry authored OEIS A116387 in 2006. R. J. Mathar proposed the recurrence on 15 November 2011. TrureTuring contributors supplied the later pinned Lean result.",
+      "motivation": "The reciprocal in the OEIS heading specifies an offset-zero sequence through the Motzkin generating function and a normalized square root. Mathar conjectured an exact recurrence with six consecutive coefficients.",
+      "statement": "Let $M\\in\\mathbb{Q}[[x]]$ be the ordinary generating function of the Motzkin numbers (OEIS A001006) and let $y$ be the square root of $1-2x-3x^2$ with $y(0)=1$. Write $a_n=[x^n]\\,\\frac{1}{y(2-M)}$ for the terms of OEIS A116387. Mathar conjectured that for every natural number $n\\ge 5$, the following equality holds.\n\n$$\n\\begin{aligned}\n&n(17n-142)a_n+(17n^2+95n+138)a_{n-1}\\\\\n&+(-391n^2+2488n-2908)a_{n-2}\n+(-17n^2-603n+1892)a_{n-3}\\\\\n&+2(697n-2021)(n-4)a_{n-4}\n+60(17n-47)(n-4)a_{n-5}=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s six-term recurrence conjecture for OEIS A116387"
+    },
+    "zh": {
+      "contribution": "冻结命题在有理形式幂级数中逐项表达所列的六项，对每个不小于五的自然数断言等式，并覆盖六个下标都有定义的首个指标。",
+      "credit": "Paul Barry 于 2006 年撰写 OEIS A116387 条目，R. J. Mathar 于 2011 年 11 月 15 日提出递推猜想。TrureTuring 贡献者给出了后续的固定版本 Lean 证明。",
+      "motivation": "OEIS 条目标题用莫茨金生成函数和归一化平方根的倒数型生成函数确定零起始数列。Mathar 猜想相邻六项满足给定的递推等式。",
+      "statement": "设 $M\\in\\mathbb{Q}[[x]]$ 为莫茨金数（OEIS A001006）的普通生成函数，$y$ 为 $1-2x-3x^2$ 的平方根且满足 $y(0)=1$。令 $a_n=[x^n]\\,\\frac{1}{y(2-M)}$ 为 OEIS A116387 的第 $n$ 项。Mathar 猜想对于每个自然数 $n\\ge 5$，均有\n\n$$\n\\begin{aligned}\n&n(17n-142)a_n+(17n^2+95n+138)a_{n-1}\\\\\n&+(-391n^2+2488n-2908)a_{n-2}\n+(-17n^2-603n+1892)a_{n-3}\\\\\n&+2(697n-2021)(n-4)a_{n-4}\n+60(17n-47)(n-4)a_{n-5}=0.\n\\end{aligned}\n$$",
+      "title": "Mathar 关于 OEIS A116387 的六项递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151014-6E5A-oeis-a116387-six-term-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n equal to five the fifth lag reaches coefficient zero. Every shifted index uses ordinary subtraction on the stated range because n is at least five.",
+    "correspondence": {
+      "conclusion": "The sum of six consecutive coefficients multiplied by the printed scalar polynomials equals zero at every admissible index.",
+      "correspondence": "The quadratic, both root conditions, the series inverse and the coefficient operator match the manuscript. Each of the six source polynomials has the same rational scalar and natural coefficient lag in Lean.",
+      "definitions": "M is the Motzkin ordinary generating function over the rationals. The defining quadratic selects M and constant coefficient one selects y from the square equation. The sequence terms are coefficients of the inverse of y times two minus M.",
+      "hypotheses": "The two power series satisfy the Motzkin quadratic and both conditions for the normalized root. Each index is a natural number at least five.",
+      "reviewer": "site-review-TM32QxW03XgBqmVh8wts8ZKTKlGB0uydGwKwtY9BN1Y",
+      "scope": "One positive universal conjecture for A116387 appears in the OEIS FORMULA section. Its mathematical scope is the entire well-formed offset-zero range.",
+      "source_statement": "OEIS A116387 FORMULA, second entry, prints Mathar’s six-term polynomial equality. The entry heading specifies the generating function and OFFSET starts at zero."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses the standard PowerSeries operations and rational arithmetic. The separately pinned TrureTuring declaration is cited as evidence for the canonical pair and the complete recurrence.",
+    "domains": "M and y are rational formal power series. The sequence and scalar arithmetic take values in the rationals, and degree and lag indices are natural numbers.",
+    "nonvacuity": "The fixed native specification constructs the Motzkin series and normalized root, proves uniqueness, and supplies their product inverse. The index range includes five and every larger natural number.",
+    "preparer": "site-publication-46c63f8df2e626063af21064243b0dc287b0f1a5",
+    "reviewer": "site-review-TM32QxW03XgBqmVh8wts8ZKTKlGB0uydGwKwtY9BN1Y",
+    "source_sha256": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523",
+    "target_digest": "2d226111df8c62f629593469cc47672df230f341317f3aeba69a224d3f829b69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A116387, FORMULA, second displayed entry, the six-term equality beginning “Conjecture: n*(17*n-142)*a(n)”, credited to R. J. Mathar on 15 November 2011.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry authored the OEIS sequence entry, and R. J. Mathar proposed the recurrence in 2011. The fixed TrureTuring declaration proves the identity for every natural index $n\\ge 5$ and establishes the uniqueness of the defining Motzkin series and normalized square root.\n\nPaul Barry 撰写了 OEIS 数列条目，R. J. Mathar 于 2011 年提出递推猜想。固定版本的 TrureTuring 声明证明等式对每个自然数 $n\\ge 5$ 成立，并给出莫茨金级数和归一化平方根的唯一性。",
+    "revision": "46c63f8df2e626063af21064243b0dc287b0f1a5",
+    "sha256": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523"
+  },
+  "source_digest": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523",
+  "sources": {
+    "README.md": {
+      "sha256": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- Mathar's six-term recurrence for OEIS A116387. -/\ndef wishpool_target_prop : Prop :=\n  ∀ M y : PowerSeries ℚ,\n    M = 1 + X * M + X ^ 2 * M ^ 2 →\n    constantCoeff y = 1 →\n    y ^ 2 = 1 - 2 * X - 3 * X ^ 2 →\n    let a (k : ℕ) : ℚ := coeff k ((y * (2 - M))⁻¹)\n    ∀ n : ℕ, 5 ≤ n →\n      (n : ℚ) * (17 * (n : ℚ) - 142) * a n +\n        (17 * (n : ℚ) ^ 2 + 95 * (n : ℚ) + 138) * a (n - 1) +\n        (-391 * (n : ℚ) ^ 2 + 2488 * (n : ℚ) - 2908) * a (n - 2) +\n        (-17 * (n : ℚ) ^ 2 - 603 * (n : ℚ) + 1892) * a (n - 3) +\n        2 * (697 * (n : ℚ) - 2021) * ((n : ℚ) - 4) * a (n - 4) +\n        60 * (17 * (n : ℚ) - 47) * ((n : ℚ) - 4) * a (n - 5) = 0\n",
+    "state": "preparing",
+    "target_digest": "2d226111df8c62f629593469cc47672df230f341317f3aeba69a224d3f829b69"
+  },
+  "target_id": "proposition"
+}
