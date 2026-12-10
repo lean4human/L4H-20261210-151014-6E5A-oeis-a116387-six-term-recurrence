@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151014-6E5A-oeis-a116387-six-term-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M\\in\\mathbb{Q}[[x]]$ be the ordinary generating function of the Motzkin numbers (OEIS A001006) and let $y$ be the square root of $1-2x-3x^2$ with $y(0)=1$. Write $a_n=[x^n]\\,\\frac{1}{y(2-M)}$ for the terms of OEIS A116387. Mathar conjectured that for every natural number $n\\ge 5$, the following equality holds.\n\n$$\n\\begin{aligned}\n&n(17n-142)a_n+(17n^2+95n+138)a_{n-1}\\\\\n&+(-391n^2+2488n-2908)a_{n-2}\n+(-17n^2-603n+1892)a_{n-3}\\\\\n&+2(697n-2021)(n-4)a_{n-4}\n+60(17n-47)(n-4)a_{n-5}=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s six-term recurrence conjecture for OEIS A116387",
+          "value": "The recurrence and the first five coefficients determine the sequence. Its leading coefficient $n(17n-142)$ is nonzero for every integer $n\\ge 5$."
+        },
+        "zh": {
+          "statement": "设 $M\\in\\mathbb{Q}[[x]]$ 为莫茨金数（OEIS A001006）的普通生成函数，$y$ 为 $1-2x-3x^2$ 的平方根且满足 $y(0)=1$。令 $a_n=[x^n]\\,\\frac{1}{y(2-M)}$ 为 OEIS A116387 的第 $n$ 项。Mathar 猜想对于每个自然数 $n\\ge 5$，均有\n\n$$\n\\begin{aligned}\n&n(17n-142)a_n+(17n^2+95n+138)a_{n-1}\\\\\n&+(-391n^2+2488n-2908)a_{n-2}\n+(-17n^2-603n+1892)a_{n-3}\\\\\n&+2(697n-2021)(n-4)a_{n-4}\n+60(17n-47)(n-4)a_{n-5}=0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于 OEIS A116387 的六项递推猜想",
+          "value": "这条递推与前五项系数共同确定整条数列。对每个整数 $n\\ge 5$，首项系数 $n(17n-142)$ 均非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A116387, FORMULA, second displayed entry, the six-term equality beginning “Conjecture: n*(17*n-142)*a(n)”, credited to R. J. Mathar on 15 November 2011.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry authored the OEIS sequence entry, and R. J. Mathar proposed the recurrence in 2011. The fixed TrureTuring declaration proves the identity for every natural index $n\\ge 5$ and establishes the uniqueness of the defining Motzkin series and normalized square root.\n\nPaul Barry 撰写了 OEIS 数列条目，R. J. Mathar 于 2011 年提出递推猜想。固定版本的 TrureTuring 声明证明等式对每个自然数 $n\\ge 5$ 成立，并给出莫茨金级数和归一化平方根的唯一性。",
+        "revision": "46c63f8df2e626063af21064243b0dc287b0f1a5",
+        "sha256": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523"
+      },
+      "state": "preparing",
+      "target_digest": "2d226111df8c62f629593469cc47672df230f341317f3aeba69a224d3f829b69"
+    }
+  }
 }
