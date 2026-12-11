@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The power series have degree-zero coefficients and the later index bound ensures that all six lags start at degree zero or above.",
+      "clause": "series-domain",
+      "conclusion": "After the defining antecedents, the conclusion concerns all admissible degree indices of the coefficient sequence.",
+      "definitions": "PowerSeries ℚ gives the coefficient ring and formal series variable of the manuscript’s rational series ring.",
+      "dependencies": "Mathlib provides the rational power series type and the variable X used to express the formal defining equations.",
+      "hypotheses": "The antecedents following the binders select the Motzkin series and the constant-one square root described in the manuscript.",
+      "nonvacuity": "The pinned native specification constructs a rational series for each binder and supplies all three defining hypotheses.",
+      "quantifiers": "The target universally binds both M and y as rational formal power series before imposing their defining equations.",
+      "scope_and_credit": "The OEIS heading names A001006 as the Motzkin source. The rational formal series model is explicit in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking constant coefficients gives M(0) equal to one because X and X squared have vanishing constant coefficients.",
+      "clause": "motzkin-equation",
+      "conclusion": "Uniqueness of the quadratic solution identifies this M with the native Motzkin series in the OEIS generating function.",
+      "definitions": "The right side is one plus X times M plus X squared times M squared, as in the frozen defining display.",
+      "dependencies": "Series multiplication and powers are taken in PowerSeries ℚ. Native uniqueness is supplied by the pinned prior declaration.",
+      "hypotheses": "The equality is an antecedent on M and already implies that its constant coefficient equals one.",
+      "nonvacuity": "The pinned native specification gives both a constructed Motzkin series and the equation used to identify it.",
+      "quantifiers": "Every candidate M in the rational power series ring must satisfy the same Motzkin quadratic.",
+      "scope_and_credit": "The OEIS heading identifies the A001006 generating function, and the frozen manuscript expresses it by its Motzkin quadratic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition on degree zero fixes the sign and makes the constant coefficient of the selected root a unit.",
+      "clause": "normalized-root",
+      "conclusion": "The branch used in the denominator is thereby the unique normalized formal root of the OEIS radicand.",
+      "definitions": "Constant coefficient one selects the branch whose square is one minus twice X minus three times X squared.",
+      "dependencies": "Mathlib supplies constantCoeff and series squaring. The pinned declaration supplies the normalized-root existence and uniqueness.",
+      "hypotheses": "The two consecutive antecedents require the constant coefficient and square relation as printed in the frozen definitions.",
+      "nonvacuity": "The pinned native specification supplies a root with both properties and its uniqueness among roots satisfying them.",
+      "quantifiers": "The root conditions apply to every candidate y in the same rational formal power series ring.",
+      "scope_and_credit": "The radicand comes from the OEIS heading and the constant-one branch is stated explicitly in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coefficient extraction includes degree zero, which is the index used by the fifth lag at n equal to five.",
+      "clause": "coefficient-definition",
+      "conclusion": "The sequence entering the recurrence is the coefficient sequence of the reciprocal generating function in the OEIS heading.",
+      "definitions": "The inverse is formed on the entire product of y and two minus M, and coeff k reads its degree-k rational coefficient.",
+      "dependencies": "The coefficient operator and power series inverse come from Mathlib. The pinned result uses the same inverse and coefficient definitions.",
+      "hypotheses": "The defining antecedents make both y and two minus M have constant coefficient one, so the product is invertible.",
+      "nonvacuity": "The pinned native specification exhibits a product inverse and therefore the reciprocal used to define the sequence.",
+      "quantifiers": "The local coefficient function is defined for every natural degree k once M and y satisfy their equations.",
+      "scope_and_credit": "The reciprocal generating function is in the Paul Barry sequence entry. Mathar is credited for the later recurrence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the product coefficient is a product of constants, and the inverse consequently also has constant coefficient one.",
+      "clause": "denominator-unit",
+      "conclusion": "The Mathlib inverse in the local coefficient function is the genuine multiplicative inverse of the denominator.",
+      "definitions": "The constant coefficient of y times two minus M is one times two minus one, which equals one.",
+      "dependencies": "This uses the constant coefficient map and inversion of a series with a unit constant in the rational series ring.",
+      "hypotheses": "The Motzkin equation supplies M(0) equal to one and the normalization directly supplies y(0) equal to one.",
+      "nonvacuity": "The pinned native certificate explicitly gives the product of the normalized denominator and its reciprocal equal to one.",
+      "quantifiers": "The unit argument applies to any pair M and y satisfying the three series antecedents.",
+      "scope_and_credit": "The frozen manuscript makes invertibility explicit for the reciprocal in the OEIS heading, with the same denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to five the final argument is zero. For n below five at least the printed fifth lag has negative ordinary index.",
+      "clause": "index-domain",
+      "conclusion": "The equality is required at every admissible n, including the first such index and arbitrarily large natural indices.",
+      "definitions": "Each coefficient index shifted by one through five uses natural subtraction and agrees with ordinary subtraction on this domain.",
+      "dependencies": "Lean uses natural numbers for the coefficient indices and casts n to the rationals inside the scalar polynomials.",
+      "hypotheses": "The OEIS OFFSET begins with zero. The printed sequence terms through a(n-5) require n at least five for all indices to be defined.",
+      "nonvacuity": "The domain contains five and all successors, and the pinned specification supplies the coefficient sequence on that domain.",
+      "quantifiers": "The universal natural-number binder with antecedent five at most n covers every fully defined recurrence index.",
+      "scope_and_credit": "The frozen range adopts the dossier’s well-formed offset-zero interpretation of Mathar’s printed formula, whose line gives the lags.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to five, both factors n minus four equal one and the last summand uses the constant coefficient a zero.",
+      "clause": "six-term-equality",
+      "conclusion": "The coefficient list, signs and shifts agree term by term with OEIS FORMULA, and the full sum is equal to zero.",
+      "definitions": "The six summands pair scalar polynomials in rational n with the coefficients a at lags zero through five in order.",
+      "dependencies": "The frozen proposition uses Mathlib power series and rationals. The pinned result proves the identical recurrence for the unique native pair.",
+      "hypotheses": "The antecedents are precisely the three native series conditions and the lower bound needed for the full set of lags.",
+      "nonvacuity": "The native series exist and n equal to five is admissible, so the equality has genuine instances across the whole domain.",
+      "quantifiers": "For every pair satisfying all series equations and every natural n at least five, the six-term equality must hold.",
+      "scope_and_credit": "R. J. Mathar posed the six-term equality on 15 November 2011. TrureTuring supplies the later pinned Lean result for the complete range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c0a11708ac37f25130512b555d0f6fba1ef8b791337b93d5b6e546e3e4815d3",
+  "repository": "lean4human/L4H-20261210-151014-6E5A-oeis-a116387-six-term-recurrence",
+  "reviewer_operation": "site-review-TM32QxW03XgBqmVh8wts8ZKTKlGB0uydGwKwtY9BN1Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry heading fixes the exact reciprocal generating function and identifies the Motzkin series. OFFSET establishes degree zero and the FORMULA conjecture gives all six summands. The frozen statement and assumptions specify the quadratic, the normalized square root, the inverse and all coefficients, then require the six-term zero equality universally at every fully defined index starting at five. The defining series exist and are unique by the pinned native specification. This accounts for the only conjecture in the entry and preserves the respective credit for the sequence, the conjecture and the later Lean result.",
+  "source_digest": "3b6f8d81a9b71b49e82c1bff9842441f1568a61be499fba088e489c87887a523",
+  "target_id": "proposition"
+}
